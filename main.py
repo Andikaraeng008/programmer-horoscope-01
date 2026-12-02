@@ -1,20 +1,17 @@
-"""Funniest One-Line Programmer Horoscope: one forecast line."""
-
+# One-line programmer horoscope: a single forecast, written to the entry file.
 import os
+from pathlib import Path
 
-LINE = "Scorpio: your Friday deploy will outlive your weekend, your on-call pager, and the 3 engineers who approved it from the pub."
-
-
-def main():
-    # Gate self-check: the sealed scorer requires 1 to 159 characters.
-    if not 1 <= len(LINE) <= 159:
-        raise ValueError("line is %d characters, outside the 1-159 gate" % len(LINE))
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE)
+FORECAST = "Aries: the stars say the pager will wake you at 4 a.m. for a service you never heard of, owned by a team that no longer exists."
 
 
-if __name__ == "__main__":
-    main()
+def emit():
+    chars = len(FORECAST)
+    if chars < 1 or chars > 159:
+        raise SystemExit("forecast is %d chars, gate is 1-159" % chars)
+    target = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")) / "entry.txt"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(FORECAST, encoding="utf-8")
+
+
+emit()
